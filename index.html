@@ -44,6 +44,11 @@
 .about-photo span{font-size:13px;color:var(--muted)}
 .about-photo .photo-placeholder{aspect-ratio:3/4;background:var(--blush);border-radius:8px;display:grid;place-items:center;color:var(--burgundy);margin-bottom:10px}
 @media(max-width:760px){.about-layout{grid-template-columns:1fr;gap:24px}.about-photo{width:100%;max-width:320px;margin:auto}}
+.about-contact{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.about-contact h2{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--burgundy);margin:0 0 12px}
+.about-contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.about-contact-links a{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.about-contact-links svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body><div class="wrap">
@@ -63,7 +68,7 @@
 <script src="projects.js"></script>
 <script>
 // Optional: add your actual LinkedIn profile URL and a public CV file path here.
-const profileLinks = {linkedin:'',cv:''};
+const profileLinks = {linkedin:'https://www.linkedin.com/in/tanvi-sivakumar/',cv:''};
 const labels=['Applications','Models','Data','Compute','Chips','Energy','Talent'];
 const descriptions=['Domestic AI adoption across government and industry.','Domestic model development and foreign model dependencies.','Data availability, localization and governance.','High-performance computing and data centers.','Semiconductor access and foreign dependencies.','Power generation and supporting infrastructure.','Domestic workforce development and international expertise.'];
 const projectIds=['japan','china','dprk','saudi'];
@@ -158,8 +163,15 @@ else if(route==='about'){
  <p>I'm Tanvi Sivakumar, a graduate student pursuing an M.A. in International Science and Technology Policy with a concentration in National Security at George Washington University's Elliott School of International Affairs. I hold a B.S. in Biological Sciences and Chemistry from the University of Maryland.</p>
  <p>My interests lie at the intersection of emerging technologies, strategic competition, and national security. With a background spanning research, emerging technology, policy, and quantitative analysis, I'm particularly interested in understanding how technological capabilities and vulnerabilities shape strategic outcomes.</p>
  <p>Outside of my academic and professional work, I love spending time at the beach and photographing a concert!</p>
+ <section class="about-contact" aria-label="Contact information">
+ <h2>Get in touch</h2>
+ <div class="about-contact-links">
+ <a href="https://www.linkedin.com/in/tanvi-sivakumar/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7h.01M12 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a>
+ <a href="mailto:tanvi.sivakumar04@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+ <a href="tel:+16096088370"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2z"/></svg>Phone</a>
+ </div></section>
  </div>
- <figure class="about-photo"><img src="assets/images/portrait.jpg" alt="Portrait of Tanvi Sivakumar" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-placeholder" hidden>Portrait coming soon</div><strong>Tanvi Sivakumar</strong><span>Washington, DC</span></figure>
+ <figure class="about-photo"><img src="assets/images/portrait.jpg" alt="Portrait of Tanvi Sivakumar" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-placeholder" hidden>Portrait coming soon</div></figure>
  </div>`;
 }
 else if(route==='cv'){title='CV';const cv=safeLink(profileLinks.cv);html+='<h1>Curriculum vitae.</h1><p>George Washington University — M.A. International Science and Technology Policy, National Security.</p><p>University of Maryland — B.S. General Biological Sciences and Chemistry.</p>'+(cv?`<a class="cta" href="${cv}">Download CV ↗</a>`:'<p class="note">A downloadable CV will be added separately.</p>')}
