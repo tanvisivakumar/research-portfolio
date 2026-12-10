@@ -54,7 +54,7 @@
 </style>
 </head>
 <body><div class="wrap">
-<header><nav aria-label="Main navigation"><a class="brand" href="#home">tanvi sivakumar.</a><div><a href="#archive">Research</a><a href="#about">About</a><a href="#cv">CV</a></div></nav></header>
+<header><nav aria-label="Main navigation"><a class="brand" href="#home">tanvi sivakumar.</a><div><a href="#archive">Research</a><a href="#about">About</a></div></nav></header>
 <main>
 <div id="home-view">
 <section class="hero" aria-label="Introduction"><div><h1>At the intersection<br>of science<br><em>and strategy.</em></h1><a class="cta" href="#archive">Explore my research ↘</a></div>
@@ -71,7 +71,7 @@
 <script src="projects.js"></script>
 <script>
 // Optional: add your actual LinkedIn profile URL and a public CV file path here.
-const profileLinks = {linkedin:'https://www.linkedin.com/in/tanvi-sivakumar/',cv:''};
+const profileLinks = {linkedin:'https://www.linkedin.com/in/tanvi-sivakumar/'};
 const labels=['Applications','Models','Data','Compute','Chips','Energy','Talent'];
 const descriptions=['Domestic AI adoption across government and industry.','Domestic model development and foreign model dependencies.','Data availability, localization and governance.','High-performance computing and data centers.','Semiconductor access and foreign dependencies.','Power generation and supporting infrastructure.','Domestic workforce development and international expertise.'];
 const projectIds=['japan','china','dprk','saudi'];
@@ -177,7 +177,6 @@ else if(route==='about'){
  <figure class="about-photo"><img src="assets/images/portrait.jpg" alt="Portrait of Tanvi Sivakumar" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-placeholder" hidden>Portrait coming soon</div></figure>
  </div>`;
 }
-else if(route==='cv'){title='CV';const cv=safeLink(profileLinks.cv);html+='<h1>Curriculum vitae.</h1><p>George Washington University — M.A. International Science and Technology Policy, National Security.</p><p>University of Maryland — B.S. General Biological Sciences and Chemistry.</p>'+(cv?`<a class="cta" href="${cv}">Download CV ↗</a>`:'<p class="note">A downloadable CV will be added separately.</p>')}
 else{html+='<h1>Page not found.</h1>'}other.innerHTML=html;document.title=title+' | Tanvi Sivakumar';window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();
 
