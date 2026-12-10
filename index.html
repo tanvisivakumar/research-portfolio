@@ -61,18 +61,86 @@ const projectIds=['japan','china','dprk','saudi'];
 const countries=['Japan','China','North Korea','Saudi Arabia'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function safeLink(v){const s=String(v??'').trim();if(!s)return '';try{const u=new URL(s,location.href);return ['http:','https:','file:'].includes(u.protocol)?esc(s):''}catch{return ''}}
-const data=typeof projects!=='undefined'&&Array.isArray(projects)?projects:[];
+const volumeOne = [
+  {
+    "country": "Japan",
+    "area": "Nuclear security",
+    "title": "The commercial utility of nuclear reprocessing",
+    "type": "Research paper",
+    "summary": "Examining the economic and institutional rationale for Japan’s commercial reprocessing program.",
+    "question": "To what extent can civilian commercial utility explain Japan’s continued pursuit of commercial-scale nuclear reprocessing despite uncertainty about its economic viability?",
+    "abstract": [
+      "This research examines Japan’s continued commitment to commercial-scale nuclear reprocessing at Rokkasho despite longstanding uncertainty about its economic viability. It distinguishes the direct commercial value of recovered nuclear fuel from the indirect value that reprocessing may provide to the operation and management of Japan’s civilian nuclear fuel cycle.",
+      "The analysis considers commercial utility alongside energy security, institutional commitments and nonproliferation considerations to assess how these factors may explain policy persistence."
+    ],
+    "findings": [
+      "Preliminary assessment: Direct fuel economics alone may be insufficient to explain Japan’s continued pursuit of reprocessing. Indirect operational benefits and existing institutional commitments offer additional explanations for why the program may retain perceived value despite contested economics.",
+      "The research distinguishes civilian commercial incentives from broader strategic considerations. Their relative explanatory weight remains subject to confirmation against the completed paper."
+    ]
+  },
+  {
+    "country": "China",
+    "area": "Cyber strategy",
+    "title": "From economic espionage to strategic leverage",
+    "type": "Comparative assessment",
+    "summary": "Comparing APT1 and Volt Typhoon to assess the evolution of Chinese cyber strategy.",
+    "question": "To what extent does China’s shift from economic cyber espionage to pre-positioning in critical infrastructure indicate a change in how it uses cyber capabilities to generate strategic leverage against the United States?",
+    "abstract": [
+      "This assessment compares APT1-era economic espionage with Volt Typhoon’s pre-positioning in U.S. critical infrastructure to evaluate continuity and change in Chinese cyber statecraft. It distinguishes persistent network access from the capacity to impose operational costs and from demonstrated influence over political decisions.",
+      "The comparison evaluates whether preparations for disruptive operations represent a fundamental transformation in Chinese strategy or the addition of a new mission to an existing repertoire of cyber capabilities."
+    ],
+    "findings": [
+      "Both campaigns rely on persistent access and concealment, but differ in the strategic purposes of that access. APT1 primarily sought informational and economic advantages, while Volt Typhoon appears intended to preserve options for imposing operational costs during a future confrontation. The evidence supports mission diversification and an expansion of strategic options more strongly than a fundamental strategic shift.",
+      "Volt Typhoon may complicate U.S. military and crisis responses, but public evidence does not establish that it has compelled American concessions. U.S. policy should therefore prioritize denial and operational resilience rather than treating adversary access as evidence of successful coercion."
+    ]
+  },
+  {
+    "country": "North Korea",
+    "area": "Intelligence analysis",
+    "title": "Cyber operations and nuclear proliferation",
+    "type": "Simulated executive briefing",
+    "summary": "Exploring the national security implications of cyber-enabled illicit financing.",
+    "question": "How do illicit cyber revenues intersect with nuclear proliferation?",
+    "abstract": [
+      "This simulated executive intelligence briefing examines North Korean cyber operations as instruments of national power, with particular attention to the distinction between espionage and revenue-generating cryptocurrency theft. It considers the implications of illicit financing for North Korea’s military and nuclear programs.",
+      "The project translates the assessment into a concise executive briefing and a one-page decision aid intended for a simulated Director of National Intelligence audience."
+    ],
+    "findings": [
+      "Working assessment: Cyber espionage and financially motivated cyber operations serve different strategic functions. The former supports intelligence collection, while illicit digital-asset revenues raise concerns about resources available to North Korea’s strategic weapons programs.",
+      "The briefing frames cyber-enabled illicit financing as a national security and nonproliferation issue, rather than solely a cybersecurity or financial-crime problem. The final intelligence judgments and recommendations require confirmation against the original briefing."
+    ]
+  },
+  {
+    "country": "Saudi Arabia",
+    "area": "AI & technology",
+    "title": "The pursuit of AI sovereignty",
+    "type": "Technology assessment",
+    "summary": "Assessing national AI capabilities, governance and foreign technological dependencies.",
+    "question": "How do external technological dependencies shape national AI ambitions?",
+    "abstract": [
+      "This assessment examines Saudi Arabia’s AI ecosystem across seven dimensions: energy, chips, compute, data, models, applications and talent. It evaluates domestic capabilities and external technological dependencies alongside national ambitions for AI development.",
+      "A complementary governance assessment considers the country’s AI-related laws, national strategy, norms and international role, connecting technological capacity with the institutional framework governing its development."
+    ],
+    "findings": [
+      "Working assessment: AI sovereignty is best examined across the entire technology stack rather than through model development or infrastructure investment alone. The assessment distinguishes domestic capacity from reliance on external technologies and expertise.",
+      "The governance component provides a separate lens for examining how national policy and international relationships shape the AI ecosystem. Specific conclusions about the strength of individual layers and the governance model require confirmation against the completed assessment."
+    ]
+  }
+];
+const existingProjects=typeof projects!=='undefined'&&Array.isArray(projects)?projects:[];
+const data=volumeOne.map(item=>{const existing=existingProjects.find(p=>p.country===item.country)||{};return {...item,...existing,question:item.question,abstract:item.abstract,findings:item.findings};});
 const home=document.getElementById('home-view'),other=document.getElementById('other-view');
 const linkedin=safeLink(profileLinks.linkedin);if(linkedin){const a=document.getElementById('linkedin');a.href=profileLinks.linkedin;a.hidden=false}
 function selectLayer(i){document.querySelectorAll('.layer').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.getElementById('layer-detail').innerHTML=`<span class="eyebrow">LAYER ${i+1} / 7</span><strong>${labels[i]}</strong><span>${descriptions[i]}</span>`;}
 const layerWidths=[70,75,80,85,90,95,100];
 labels.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='layer';b.textContent=name;b.style.width=layerWidths[i]+'%';b.addEventListener('click',()=>selectLayer(i));document.getElementById('layers').append(b)});selectLayer(4);
 const back='<a class="back" href="#home">← Home</a>';
+function paragraphs(value){return (Array.isArray(value)?value:String(value??'').split(/\n\s*\n/)).map(x=>String(x??'').trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}
 function block(title,content){return content?`<section class="research-block"><h2>${title}</h2>${content}</section>`:''}
 function render(){const route=location.hash.slice(1)||'home';home.hidden=route!=='home';other.hidden=route==='home';if(route==='home'){document.title='Tanvi Sivakumar | Research Portfolio';window.scrollTo(0,0);return}let html=back,title='Research';
 if(route==='archive'){title='Research archive';html+=`<h1>Research archive.</h1><a class="archive-row" href="#fall-2026"><div><strong>Fall 2026</strong><small>Volume 01 · Four research projects</small></div><span class="arrow">↗</span></a>`}
 else if(route==='fall-2026'){title='Fall 2026';html+=`<h1>Fall 2026.</h1><p class="eyebrow">VOLUME 01 / SELECTED ACADEMIC RESEARCH</p><div class="project-list">${projectIds.map((id,i)=>{const p=data.find(x=>x.country===countries[i])||{};return `<a href="#project-${id}"><span class="eyebrow">0${i+1} / ${esc(countries[i])}</span><h3>${esc(p.title||countries[i])}</h3><p>${esc(p.summary||'Research summary to be added.')}</p><span class="note">${esc(p.type||'Academic research')} ↗</span></a>`}).join('')}</div>`}
-else if(route.startsWith('project-')&&projectIds.includes(route.slice(8))){const i=projectIds.indexOf(route.slice(8)),p=data.find(x=>x.country===countries[i])||{};title=p.title||countries[i];const pdf=safeLink(p.pdf);html=`<a class="back" href="#fall-2026">← Fall 2026</a><p class="eyebrow" style="margin-top:20px">${esc(countries[i])} / ${esc(p.area||'Research')}</p><h1>${esc(title)}</h1><p>${esc(p.summary)}</p>`+block('Research question',p.question?`<p>${esc(p.question)}</p>`:'')+block('Analytical approach',p.approach?`<p>${esc(p.approach)}</p>`:'')+block('Findings',p.finding?`<p>${esc(p.finding)}</p>`:'')+block('Selected references',Array.isArray(p.sources)&&p.sources.length?`<ul>${p.sources.map(s=>{const url=safeLink(s.url);return `<li>${url?`<a href="${url}">${esc(s.label)}</a>`:esc(s.label)}</li>`}).join('')}</ul>`:'')+(pdf?`<a class="cta" href="${pdf}">Read research PDF ↗</a>`:'')+'<p class="note" style="margin-top:20px">Academic research; not an official institutional or government assessment.</p>'}
+else if(route.startsWith('project-')&&projectIds.includes(route.slice(8))){const i=projectIds.indexOf(route.slice(8)),p=data.find(x=>x.country===countries[i])||{};title=p.title||countries[i];const pdf=safeLink(p.pdf);html=`<a class="back" href="#fall-2026">← Fall 2026</a><p class="eyebrow" style="margin-top:20px">${esc(countries[i])} / ${esc(p.area||'Research')}</p><h1>${esc(title)}</h1><p>${esc(p.summary)}</p>`+block('Research question',paragraphs(p.question))+block('Abstract',paragraphs(p.abstract))+block('Key findings',paragraphs(p.findings));}
 else if(route==='about'){title='About';html+='<h1>About me.</h1><p>I’m Tanvi Sivakumar, a graduate student in International Science and Technology Policy at George Washington University’s Elliott School of International Affairs, concentrating in National Security.</p><p>My background in biological sciences and chemistry informs my interest in emerging technologies, strategic competition and national security decision-making.</p>'}
 else if(route==='cv'){title='CV';const cv=safeLink(profileLinks.cv);html+='<h1>Curriculum vitae.</h1><p>George Washington University — M.A. International Science and Technology Policy, National Security.</p><p>University of Maryland — B.S. General Biological Sciences and Chemistry.</p>'+(cv?`<a class="cta" href="${cv}">Download CV ↗</a>`:'<p class="note">A downloadable CV will be added separately.</p>')}
 else{html+='<h1>Page not found.</h1>'}other.innerHTML=html;document.title=title+' | Tanvi Sivakumar';window.scrollTo(0,0)}
