@@ -35,6 +35,15 @@
  #selected .card.ai .layer {font-size:14px;}
  #selected .card.ai .detail {padding:14px;}
 }
+
+.about-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start;margin-top:28px}
+.about-bio p{font-size:15px;line-height:1.8;margin-bottom:20px}
+.about-photo{display:flex;flex-direction:column;gap:6px;margin:0}
+.about-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:8px;margin-bottom:10px;background:var(--blush)}
+.about-photo strong{font-size:16px;color:var(--burgundy)}
+.about-photo span{font-size:13px;color:var(--muted)}
+.about-photo .photo-placeholder{aspect-ratio:3/4;background:var(--blush);border-radius:8px;display:grid;place-items:center;color:var(--burgundy);margin-bottom:10px}
+@media(max-width:760px){.about-layout{grid-template-columns:1fr;gap:24px}.about-photo{width:100%;max-width:320px;margin:auto}}
 </style>
 </head>
 <body><div class="wrap">
@@ -141,7 +150,18 @@ function render(){const route=location.hash.slice(1)||'home';home.hidden=route!=
 if(route==='archive'){title='Research archive';html+=`<h1>Research archive.</h1><a class="archive-row" href="#fall-2026"><div><strong>Fall 2026</strong><small>Volume 01 · Four research projects</small></div><span class="arrow">↗</span></a>`}
 else if(route==='fall-2026'){title='Fall 2026';html+=`<h1>Fall 2026.</h1><p class="eyebrow">VOLUME 01 / SELECTED ACADEMIC RESEARCH</p><div class="project-list">${projectIds.map((id,i)=>{const p=data.find(x=>x.country===countries[i])||{};return `<a href="#project-${id}"><span class="eyebrow">0${i+1} / ${esc(countries[i])}</span><h3>${esc(p.title||countries[i])}</h3><p>${esc(p.summary||'Research summary to be added.')}</p><span class="note">${esc(p.type||'Academic research')} ↗</span></a>`}).join('')}</div>`}
 else if(route.startsWith('project-')&&projectIds.includes(route.slice(8))){const i=projectIds.indexOf(route.slice(8)),p=data.find(x=>x.country===countries[i])||{};title=p.title||countries[i];const pdf=safeLink(p.pdf);html=`<a class="back" href="#fall-2026">← Fall 2026</a><p class="eyebrow" style="margin-top:20px">${esc(countries[i])} / ${esc(p.area||'Research')}</p><h1>${esc(title)}</h1><p>${esc(p.summary)}</p>`+block('Research question',paragraphs(p.question))+block('Abstract',paragraphs(p.abstract))+block('Key findings',paragraphs(p.findings));}
-else if(route==='about'){title='About';html+='<h1>About me.</h1><p>I’m Tanvi Sivakumar, a graduate student in International Science and Technology Policy at George Washington University’s Elliott School of International Affairs, concentrating in National Security.</p><p>My background in biological sciences and chemistry informs my interest in emerging technologies, strategic competition and national security decision-making.</p>'}
+else if(route==='about'){
+ title='About';
+ html+=`<h1>A little <em style="color:#AD5778">about me.</em></h1>
+ <div class="about-layout">
+ <div class="about-bio">
+ <p>I'm Tanvi Sivakumar, a graduate student pursuing an M.A. in International Science and Technology Policy with a concentration in National Security at George Washington University's Elliott School of International Affairs. I hold a B.S. in Biological Sciences and Chemistry from the University of Maryland.</p>
+ <p>My interests lie at the intersection of emerging technologies, strategic competition, and national security. With a background spanning research, emerging technology, policy, and quantitative analysis, I'm particularly interested in understanding how technological capabilities and vulnerabilities shape strategic outcomes.</p>
+ <p>Outside of my academic and professional work, I love spending time at the beach and photographing a concert!</p>
+ </div>
+ <figure class="about-photo"><img src="assets/images/portrait.jpg" alt="Portrait of Tanvi Sivakumar" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-placeholder" hidden>Portrait coming soon</div><strong>Tanvi Sivakumar</strong><span>Washington, DC</span></figure>
+ </div>`;
+}
 else if(route==='cv'){title='CV';const cv=safeLink(profileLinks.cv);html+='<h1>Curriculum vitae.</h1><p>George Washington University — M.A. International Science and Technology Policy, National Security.</p><p>University of Maryland — B.S. General Biological Sciences and Chemistry.</p>'+(cv?`<a class="cta" href="${cv}">Download CV ↗</a>`:'<p class="note">A downloadable CV will be added separately.</p>')}
 else{html+='<h1>Page not found.</h1>'}other.innerHTML=html;document.title=title+' | Tanvi Sivakumar';window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();
